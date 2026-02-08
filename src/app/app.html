@@ -1,0 +1,56 @@
+<div class="page">
+  <div class="card">
+    <h2>Account Ownership Transfer</h2>
+    <p class="subtitle">
+      Transfer ownership securely from one customer to another
+    </p>
+
+    <form (ngSubmit)="submit()">
+      <div class="field">
+        <label>Account Number</label>
+        <input
+          pattern="[0-9]*"
+          maxlength="12"
+          type="text"
+          [(ngModel)]="accountNumber"
+          name="accountNumber"
+          placeholder="e.g. 111111"
+          (input)="onDigitsOnly($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label>Current Owner ID</label>
+        <input
+          type="text"
+          [(ngModel)]="currentOwnerId"
+          name="currentOwnerId"
+          placeholder="e.g. A001"
+        />
+      </div>
+
+      <div class="field">
+        <label>New Owner ID</label>
+        <input
+          type="text"
+          [(ngModel)]="newOwnerId"
+          name="newOwnerId"
+          placeholder="e.g. B001"
+        />
+      </div>
+
+      <button type="submit" [disabled]="!isFormValid()">
+        {{ loading() ? 'Transferring...' : 'Transfer Ownership' }}
+      </button>
+    </form>
+
+    <div
+      class="alert"
+      *ngIf="message()"
+      [class.error]="error()"
+      [class.success]="!error()"
+    >
+      {{ message() }}
+    </div>
+  </div>
+</div>
